@@ -1,0 +1,10 @@
+ logged_at  |          table_name           |  action   | rows |                              legal_reason                              
+------------+-------------------------------+-----------+------+------------------------------------------------------------------------
+ 2026-12-01 | raw.support_tickets           | DELETE    |    2 | No legal basis to keep; art. 17
+ 2026-12-01 | raw.marketing_campaign_export | DELETE    |    1 | Objection (art. 21) + erasure
+ 2026-12-01 | raw.orders                    | ANONYMISE |    9 | Accounting retention 10 years (art. 6.1.c); link to person removed
+ 2026-12-01 | raw.payments                  | KEEP      |    9 | Accounting retention 10 years; linked via order_id only (now unlinked)
+ 2026-12-01 | raw.customers                 | DELETE    |    2 | Account erasure (art. 17)
+ 2026-12-01 | analytics.customers           | DELETE    |    2 | Derived copy; rebuilt from raw
+(6 rows)
+

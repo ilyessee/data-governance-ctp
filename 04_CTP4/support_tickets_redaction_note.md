@@ -1,0 +1,5 @@
+# Ex 1B — Precision note (Presidio scan of support tickets)
+
+1. **Un outil non tuné fait du bruit :** le scan naïf trouve **601 DATE_TIME**, mais **598** sont en fait des **numéros de commande** (pur chiffres), pas des dates — précision ~0,5 %. LOCATION (14) est aussi bruité. Du bruit comme ça finit ignoré, et la vraie PII avec.
+2. **Après tuning** (on retire DATE_TIME et LOCATION, on garde les entités à regex/checksum), les **vraies fuites** sont : **EMAIL_ADDRESS 73 · PHONE_NUMBER 104 · IBAN_CODE 53 · CREDIT_CARD 30** — haute précision (~100 % sur un échantillon de 20 vérifiés), + on a ajouté les téléphones **BE/ES** (absents par défaut).
+3. **PERSON (136)** est mixte : vrais noms de clients/agents mais aussi des mots capitalisés (noms de produits) → précision moyenne, on le garde mais on le relit ; le caviardage remplace tout par `<PERSON>`. Les tickets passent donc de « restricted, lisibles par le support » à un export **caviardé** (`support_tickets_redacted.csv`) sûr pour les analystes.

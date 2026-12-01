@@ -1,0 +1,17 @@
+table,column,personal_data_Y_N,category_identifier_contact_demographic_financial_freetext_none,classification_public_internal_confidential_restricted,why,who_may_see_it_in_clear,masking_rule_for_others
+customers,customer_id,Y,identifier,internal,Pseudonymous key linking all her data,All internal roles (as id),Salted hash for data science
+customers,first_name,Y,identifier,confidential,Directly names the person,"Support, account owner",First initial only (C.)
+customers,last_name,Y,identifier,confidential,Directly names the person,Support,Hide
+customers,email,Y,contact,confidential,Direct contact + login identifier,Support; marketing only if consent,c***@orange.fr
+customers,phone,Y,contact,confidential,Direct contact channel,Support,Hide (keep last 2 digits)
+customers,birth_date,Y,demographic,restricted,Sensitive; identity theft + strong quasi-identifier,Nobody in clear,Birth decade only (1990s)
+customers,address,Y,contact,restricted,Precise location re-identifies instantly,Support / logistics,Hide (city at most)
+customers,city,Y,demographic,confidential,"Coarse location, quasi-identifier",Analysts,Keep (or region)
+customers,postal_code,Y,demographic,confidential,Quasi-identifier (with birth date re-identifies),Logistics,2-digit department (69)
+customers,country,Y,demographic,internal,"Coarse attribute, low risk alone",All,Keep
+customers,marketing_consent,Y,none,internal,Consent flag; drives the objection right,Marketing,Keep (it IS the control)
+customers,loyalty_tier,Y,demographic,internal,Segment attribute,All,Keep
+payments,card_last4,Y,financial,confidential,Payment card fragment (already truncated),Finance / support,Hide
+payments,amount,N,financial,confidential,Transaction value; sensitive but not identifying alone,"Finance, analysts",Keep
+support_tickets,message,Y,freetext,restricted,Free text leaks any PII incl card numbers / IBAN (seen in CTP 2),Support only,Presidio redaction (<PERSON>/<EMAIL>/...)
+support_tickets,agent_notes,Y,freetext,restricted,"Free text by agents, same leak risk",Support only,Presidio redaction
